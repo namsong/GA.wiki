@@ -63,7 +63,7 @@ f(x) = x * sin(10.*PI * x) + 3.5
 전통적인 유전연산자들을 사용할 수 있다.
 
 > util.c 에는 바이너리를 주어진 범위의 실수값으로 변환하는 함수가 있다. 
-> double bin2real(byte *bits, int n, double xmin, double xmax);
+>> double bin2real(byte *bits, int n, double xmin, double xmax);
 
 ## 유전연산자
 * crossover: one_point_xover
