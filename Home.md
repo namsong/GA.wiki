@@ -55,6 +55,7 @@ f(x) = x * sin(10.*PI * x) + 3.5
 탐색 범위: -1.0 <= x <= 2.0
 
 ![함수그래프](https://github.com/namsong/GA/plot-function.jpg)
+![함수그래프](/GA/plot-function.jpg)
 
 ## 표현
 -1.0 부터 2.0 까지의 실수 x 를 19 비트의 바이너리로 표현한다. 
