@@ -58,24 +58,29 @@ f(x) = x * sin(10.*PI * x) + 3.5
 
 ## 표현
 -1.0 부터 2.0 까지의 실수 x 를 19 비트의 바이너리로 표현한다. 
+19 비트가 모두 0 이면 -1.0 이고, 모든 비트 1 이면 2.0 으로 해석된다.
+바이너리 표현은 빌딩블럭이 만들어지기 쉽고, 1 점 교차변이, 플립 돌연변이 등의 
+전통적인 유전연산자들을 사용할 수 있다.
 
 > util.c 에는 바이너리를 주어진 범위의 실수값으로 변환하는 함수가 있다. 
+
 > double bin2real(byte *bits, int n, double xmin, double xmax);
-``` C
-double bin2real(byte *bits, int n, double xmin, double xmax)
-{
-    double x = 0.;
-    double e = 1.;
-    int i;
 
-    for (i = 0; i < n; i++, e *= 2.) {
-        if (bits[i]) {
-            x += e;
-        }
-    }
+## 유전연산자
+* crossover: one_point_xover
+* mutation: flip_mutation
 
-    x = xmin + x * (xmax - xmin) / (e - 1.);
-    return x;
-}
-```
+교차변이로는 1 점 교차변이(one point crossover),
+돌연변이로는 플립 돌연변이(flip mutation)
+를 사용하였다.
+
+## 선별
+* selection: roulette_wheel
+전통적인 선별 방식인 룰렛-휠 선별 방법을 사용하였다.
+
+## 유전파라미터
+* 모집단 크기(psize): 10
+* 교차변이 확률(xrate): 0.9
+* 돌연변이 확률(mrate): 0.01
+* 최대 세대 교체수(maxgen): 100
 
